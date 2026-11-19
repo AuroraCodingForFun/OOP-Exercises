@@ -12,11 +12,11 @@ package Esami;
 
 public class Pannello 
 {
-    public double lunghezza;
-    public double larghezza;
-    public double rendimento;
+    private double lunghezza;
+    private double larghezza;
+    private double rendimento;
 
-    public Pannello( double l; double la; double r)
+    public Pannello( double l, double la, double r)
     {
       if(r < 0 || r > 1)
       {
