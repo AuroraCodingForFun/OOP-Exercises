@@ -17,9 +17,9 @@ public class Impianto{
     private List<Pannello> pannelli;
     private double costoInstallazione;
 
-    public Impianto (Pannelli p, double c)
+    public Impianto (Pannello p, double c)
     {
-        this.pannelli= new ArrayList<>(p);
+        this.pannelli= new ArrayList<>(pannelli);
         this.costoInstallazione=c;
     }
 

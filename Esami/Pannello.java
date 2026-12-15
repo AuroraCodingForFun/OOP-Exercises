@@ -20,16 +20,16 @@ public class Pannello
     {
       if(r < 0 || r > 1)
       {
-        System.throw.exception("Rendimento deve essere compreso tra 1 e 0");
+        System.out.println("Rendimento deve essere compreso tra 1 e 0");
       }
       this.lunghezza=l;
-      this.larghezza=lu;
+      this.larghezza=la;
       this.rendimento=r;
     }
 
     public double getSuperfice()
     {
-      return this.lunghezza*this.superficie;
+      return this.lunghezza*this.larghezza;
     }
 
     public double potenza()
