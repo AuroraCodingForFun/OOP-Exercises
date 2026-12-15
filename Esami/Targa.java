@@ -45,15 +45,26 @@ public class Targa{
     public char getC4() { return c4; }
 
     @Override
-    public boolean equals(Targa t2)
-    {
-        if(this.c1== t2.c1 && this.c2== t2.c2 && this.c3== t2.c3 && this.c4== t2. && this.i1== t2.i1 && this.i2== t2.i2 && this.i3== t2.i3)
-        {return true;}
-        return false;
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Targa t = (Targa) o;
+        return c1 == t.c1 && c2 == t.c2 && numero == t.numero
+            && c3 == t.c3 && c4 == t.c4;
     }
+
     @Override
-    public String toString() 
-    {
+    public int hashCode() {
+        int h = c1;
+        h = 31 * h + c2;
+        h = 31 * h + numero;
+        h = 31 * h + c3;
+        h = 31 * h + c4;
+        return h;
+    }
+
+    @Override
+    public String toString() {
         return String.format("%c%c%03d%c%c", c1, c2, numero, c3, c4);
     }
 }
