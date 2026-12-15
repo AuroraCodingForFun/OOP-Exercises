@@ -1,19 +1,39 @@
-/*
-Si implementi poi una classe TargaRegistrata, sottotipo di Targa, che oltre all'informazione contenuta in Targa 
-contiene anche il nome del proprietario, rappresentato da una stringa non vuota, 
-e la data di immatricolazione (java.time.LocalDate), che non può essere successiva alla data odierna.
-Entrambe le classi devono fare l'override dei metodi equals della classe Object in maniera appropriata. 
-Tutti i dati devono essere inizializzati tramite il costruttore e sono accessibili esternamente in sola lettura. 
-Nel caso in cui i dati passati al costruttore non siano validi, deve essere lanciata un'eccezione 
-unchecked IllegalArgumentException.
-*/
 package Esami;
 
-import java.util.ArrayList;
 import java.time.LocalDate;
 
 public class TargaRegistrata extends Targa
 {
-    private String proprietario;
-    private LocalDate immatricolazione;
+    private final String proprietario;
+    private final LocalDate immatricolazione;
+
+    public TargaRegistrata(Targa t, String p, LocalDate d)
+    {
+        super(t.getC1(), t.getC2(), t.getNumero(), t.getC3(), t.getC4());
+        if (p == null || p.trim().isEmpty())
+            {throw new IllegalArgumentException("Il proprietario non puo' essere vuoto");}
+        if (d == null || d.isAfter(LocalDate.now()))
+            {throw new IllegalArgumentException("Data nulla o successiva a oggi");}
+        this.proprietario = p;
+        this.immatricolazione = d;
+    }
+
+    public String getProprietario() { return proprietario; }
+    public LocalDate getImmatricolazione() { return immatricolazione; }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!super.equals(o)) return false;   // controlla gia' null, classe e targa
+        TargaRegistrata r = (TargaRegistrata) o;
+        return proprietario.equals(r.proprietario)
+            && immatricolazione.equals(r.immatricolazione);
+    }
+
+    @Override
+    public int hashCode() {
+        int h = super.hashCode();
+        h = 31 * h + proprietario.hashCode();
+        h = 31 * h + immatricolazione.hashCode();
+        return h;
+    }
 }
