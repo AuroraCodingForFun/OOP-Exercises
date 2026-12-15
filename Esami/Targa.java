@@ -12,11 +12,11 @@ package Esami;
 import java.util.ArrayList;
 
 public class Targa{
-    private char c1;
-    private char c2;
-    private int num;
-    private char c3;
-    private char c4;
+    private final char c1;
+    private final char c2;
+    private final int num;
+    private final char c3;
+    private final char c4;
 
     private static boolean lettera(char c) {
         return c >= 'A' && c <= 'Z';
@@ -26,7 +26,7 @@ public class Targa{
     {
         if (!lettera(c1) || !lettera(c2) || !lettera(c3) || !lettera(c4))
             {throw new IllegalArgumentException("Le lettere devono essere maiuscole A-Z");}
-        if (numero < 0 || numero > 999)
+        if (i < 0 || i > 999)
             {throw new IllegalArgumentException("Il numero deve essere tra 000 e 999");}
 
             this.c1=c1;
@@ -49,7 +49,7 @@ public class Targa{
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Targa t = (Targa) o;
-        return c1 == t.c1 && c2 == t.c2 && numero == t.numero
+        return c1 == t.c1 && c2 == t.c2 && num == t.num
             && c3 == t.c3 && c4 == t.c4;
     }
 
@@ -57,7 +57,7 @@ public class Targa{
     public int hashCode() {
         int h = c1;
         h = 31 * h + c2;
-        h = 31 * h + numero;
+        h = 31 * h + num;
         h = 31 * h + c3;
         h = 31 * h + c4;
         return h;
@@ -65,6 +65,6 @@ public class Targa{
 
     @Override
     public String toString() {
-        return String.format("%c%c%03d%c%c", c1, c2, numero, c3, c4);
+        return String.format("%c%c%03d%c%c", c1, c2, num, c3, c4);
     }
 }
